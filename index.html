@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riya & Ujjwal Royal Wedding Invitation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Great+Vibes&family=Marcellus&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --royal-red: #8B0000;
+            --maroon: #4A030C;
+            --gold: #D4AF37;
+            --light-gold: #F6E6B4;
+            --saffron: #E67E22;
+            --cream: #FFFDF3;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #2b0106;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Marcellus', serif;
+            overflow: hidden;
+        }
+
+        /* Phone Screen Wrapper to mimic mobile presentation */
+        .phone-container {
+            width: 100%;
+            max-width: 430px;
+            height: 94vh;
+            background: var(--cream);
+            border: 6px solid var(--gold);
+            border-radius: 35px;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+            scroll-behavior: smooth;
+            perspective: 1000px;
+        }
+
+        .phone-container::-webkit-scrollbar {
+            width: 4px;
+        }
+        .phone-container::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 10px;
+        }
+
+        /* Section Layouts with smooth fade/slide effects */
+        section {
+            min-height: 100%;
+            padding: 50px 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            background: radial-gradient(circle, #fffbf0 0%, #fdf4da 100%);
+            overflow: hidden;
+        }
+
+        /* Traditional Royal Borders */
+        section::before {
+            content: '';
+            position: absolute;
+            top: 15px; left: 15px; right: 15px; bottom: 15px;
+            border: 2px solid var(--royal-red);
+            pointer-events: none;
+            opacity: 0.8;
+        }
+        section::after {
+            content: '';
+            position: absolute;
+            top: 20px; left: 20px; right: 20px; bottom: 20px;
+            border: 1px solid var(--gold);
+            pointer-events: none;
+            opacity: 0.8;
+        }
+
+        /* Typography Styles */
+        h1 {
+            font-family: 'Cinzel Decorative', serif;
+            color: var(--royal-red);
+            font-size: 26px;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-family: 'Marcellus', serif;
+            color: var(--royal-red);
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .couple-names {
+            font-family: 'Great Vibes', cursive;
+            font-size: 42px;
+            color: var(--royal-red);
+            text-shadow: 1px 1px 1px rgba(0,0,0,0.1);
+            margin: 15px 0;
+        }
+
+        /* Dynamic Music Floating Button */
+        .music-btn {
+            position: fixed;
+            top: 5vh;
+            right: calc(50% - 190px);
+            z-index: 100;
+            background: linear-gradient(135deg, var(--gold), #B8860B);
+            border: 2px solid var(--royal-red);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+            font-size: 22px;
+            animation: pulse 2s infinite ease-in-out;
+        }
+
+        @media (max-width: 450px) {
+            .music-btn { right: 25px; top: 25px; }
+        }
+
+        /* SCREEN 1: Ornate Jharokha & Dynamic Monogram */
+        #welcome-screen {
+            background: linear-gradient(135deg, var(--maroon) 0%, var(--royal-red) 100%);
+            color: var(--light-gold);
+        }
+        #welcome-screen::before, #welcome-screen::after { border-color: var(--gold); }
+        #welcome-screen h2 { color: var(--gold); }
+        
+        .jharokha-frame {
+            width: 200px;
+            height: 260px;
+            border: 3px solid var(--gold);
+            border-radius: 100px 100px 0 0;
+            position: relative;
+            margin: 25px 0;
+            background: rgba(255, 251, 240, 0.08);
+            box-shadow: inset 0 0 25px rgba(0,0,0,0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .monogram-circle {
+            width: 130px;
+            height: 130px;
+            border: 2px dashed var(--gold);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: rotateBorder 20s linear infinite;
+        }
+
+        .monogram-text {
+            font-family: 'Great Vibes', cursive;
+            font-size: 55px;
+            color: var(--gold);
+            position: absolute;
+            transform: rotate(0deg); /* Keeps text straight while frame spins */
+        }
+
+        /* SCREEN 2: Invitation Details & Interactive Scratch Reveal */
+        .scratch-box {
+            position: relative;
+            width: 290px;
+            height: 130px;
+            margin: 25px 0;
+            background: #fff;
+            border: 3px double var(--gold);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .revealed-content {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--royal-red);
+            line-height: 1.5;
+            font-family: 'Marcellus', serif;
+        }
+
+        .scratch-surface {
+            position: absolute;
+            top: 0; left: 0;
+            cursor: pointer;
+            touch-action: none;
+            border-radius: 8px;
+        }
+
+        /* SCREEN 3: Scroll Animated Event Timeline Cards */
+        .event-card {
+            background: white;
+            border: 2px solid var(--gold);
+            border-radius: 16px;
+            width: 92%;
+            padding: 20px 15px;
+            margin: 15px 0;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.06);
+            transform: translateY(40px);
+            opacity: 0;
+            transition: all 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        /* Triggered via JS when scrolled into viewport */
+        .event-card.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .event-card h3 {
+            font-family: 'Marcellus', serif;
+            color: var(--royal-red);
+            font-size: 19px;
+            border-bottom: 1px solid var(--light-gold);
+            padding-bottom: 6px;
+            margin-bottom: 8px;
+        }
+        .event-time { 
+            font-weight: bold; 
+            color: var(--saffron); 
+            margin: 6px 0;
+            font-size: 15px;
+        }
+        .event-venue { 
+            font-size: 13px; 
+            color: #555; 
+            font-style: italic; 
+        }
+
+        /* Buttons & Actions */
+        .action-btn {
+            background: linear-gradient(135deg, var(--royal-red) 0%, var(--maroon) 100%);
+            color: var(--light-gold);
+            padding: 14px 30px;
+            border: 2px solid var(--gold);
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-top: 20px;
+            display: inline-block;
+            box-shadow: 0 5px 15px rgba(139,0,0,0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .action-btn:active { transform: scale(0.96); }
+
+        .scrolling-indicator {
+            margin-top: 25px;
+            font-size: 13px;
+            color: var(--gold);
+            letter-spacing: 2px;
+            animation: bounceIndicator 1.6s infinite;
+        }
+
+        /* Keyframe Animations */
+        @keyframes rotateBorder {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+        }
+        @keyframes bounceIndicator {
+            0%, 100% { transform: translateY(0); opacity: 0.6; }
+            50% { transform: translateY(8px); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="music-btn" id="musicToggle" onclick="toggleMusic()">🪕</button>
+    <audio id="bgMusic" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-traditional-hindu-celebration-1510.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="phone-container" id="scrollContainer">
+        
+        <section id="welcome-screen">
+            <p style="letter-spacing: 4px; font-size: 13px; color: var(--gold);">KHAMMA GHANI</p>
+            <p style="font-size: 14px; margin-top: 8px; font-style: italic; opacity: 0.9;">Shree Ganeshay Namah</p>
+            
+            <div class="jharokha-frame">
+                <div class="monogram-circle"></div>
+                <div class="monogram-text">R & U</div>
+            </div>
+            
+            <h1 style="color: var(--gold); font-size: 32px; letter-spacing: 1px;">Riya & Ujjwal</h1>
+            <p style="font-size: 14px; color: var(--light-gold); letter-spacing: 2px; margin-top: 5px;">WEDDING CELEBRATION</p>
+            <div class="scrolling-indicator">SWIPE UP ▼</div>
+        </section>
+
+        <section id="reveal-screen">
+            <p style="font-size: 13px; letter-spacing: 3px; color: var(--saffron); font-weight: bold; margin-bottom: 5px;">THE INVITATION</p>
+            <h2 style="font-size: 22px;">Manoj Agarwal & Ruma Agarwal</h2>
+            <p style="font-size: 14px; font-style: italic; color: #666; max-width: 85%; margin-bottom: 10px;">
+                cordially invite you to grace the auspicious marriage ceremony of their cherished daughter
+            </p>
+            
+            <div class="couple-names">Riya</div>
+            <p style="font-size: 16px; font-style: italic; color: var(--gold); margin: -5px 0;">with</p>
+            <div class="couple-names">Ujjwal</div>
+            
+            <p style="font-size: 12px; letter-spacing: 1px; font-weight: bold; margin-top: 15px; color: var(--royal-red);">SCRATCH TO REVEAL THE DATE</p>
+            <div class="scratch-box">
+                <div class="revealed-content">
+                    👑 01 JULY 2026 👑<br>
+                    <span style="font-size: 14px; color: var(--saffron); letter-spacing: 1px;">JHARSUGUDA, ODISHA</span>
+                </div>
+                <canvas class="scratch-surface" id="scratchCanvas" width="290" height="130"></canvas>
+            </div>
+            <div class="scrolling-indicator" style="color: var(--royal-red);">VIEW ITINERARY ▼</div>
+        </section>
+
+        <section id="events-screen">
+            <h2>Wedding Events</h2>
+            <p style="font-size: 13px; font-style: italic; color: #666; margin-bottom: 10px;">Celebration Schedule</p>
+
+            <div class="event-card">
+                <h3>🎤 Sufi Night</h3>
+                <p class="event-time">29 June 2026 — Evening</p>
+                <p class="event-venue">MAYFAIR Oasis Resort & Convention</p>
+            </div>
+
+            <div class="event-card">
+                <h3>🌾 Bhaat Ceremony</h3>
+                <p class="event-time">30 June 2026 — Morning</p>
+                <p class="event-venue">MAYFAIR Oasis Resort & Convention</p>
+            </div>
+
+            <div class="event-card">
+                <h3>💃 Sangeet Night</h3>
+                <p class="event-time">30 June 2026 — Evening Onwards</p>
+                <p class="event-venue">MAYFAIR Oasis Resort & Convention</p>
+            </div>
+
+            <div class="event-card">
+                <h3>💛 Haldi Carnival</h3>
+                <p class="event-time">01 July 2026 — Morning</p>
+                <p class="event-venue">MAYFAIR Oasis Resort & Convention</p>
+            </div>
+
+            <div class="event-card" style="border: 2px solid var(--royal-red); background: #fffbf2;">
+                <h3 style="color: var(--royal-red); font-weight: bold;">👑 The Royal Wedding</h3>
+                <p class="event-time" style="color: var(--royal-red);">01 July 2026 — Auspicious Evening Muhurat</p>
+                <p class="event-venue" style="font-weight: bold; color: #222;">MAYFAIR Oasis Resort & Convention</p>
+            </div>
+            
+            <div class="scrolling-indicator" style="color: var(--royal-red);">VENUE MAP ▼</div>
+        </section>
+
+        <section id="closing-screen">
+            <h2>The Destination</h2>
+            <p style="font-weight: bold; font-size: 18px; margin-top: 10px; color: var(--royal-red);">MAYFAIR Oasis Resort & Convention</p>
+            <p style="font-size: 14px; color:#555; margin-bottom: 10px;">Jharsuguda, Odisha</p>
+
+            <a href="https://maps.app.goo.gl/ohDWAmcR9TwfFawv5" target="_blank" class="action-btn">📍 Navigate via Google Maps</a>
+
+            <div style="width: 50%; border-top: 1px dashed var(--gold); margin: 40px 0 20px 0;"></div>
+            
+            <div style="margin: 10px 0;">
+                <p style="font-size: 13px; font-style: italic; color: #666;">With Best Compliments From:</p>
+                <p style="font-size: 22px; font-weight: bold; color: var(--royal-red); letter-spacing: 1px; margin-top: 5px;">Agarwal Family</p>
+                <p style="font-size: 13px; color: #555; margin-top: 4px;">Near & Dear Ones</p>
+            </div>
+
+            <p style="color: var(--gold); font-family: 'Great Vibes', cursive; font-size: 36px; margin-top: 25px;">Awaiting Your Gracious Presence</p>
+        </section>
+
+    </div>
+
+    <script>
+        // Audio Toggle Feature
+        const music = document.getElementById('bgMusic');
+        const musicToggle = document.getElementById('musicToggle');
+
+        function toggleMusic() {
+            if (music.paused) {
+                music.play().catch(err => console.log("Audio interactions waiting for click"));
+                musicToggle.innerText = "🎵";
+            } else {
+                music.pause();
+                musicToggle.innerText = "🪕";
+            }
+        }
+
+        // Scroll Transitions Handling
+        const scrollContainer = document.getElementById('scrollContainer');
+        const cards = document.querySelectorAll('.event-card');
+
+        function checkCardVisibility() {
+            const triggerBottom = scrollContainer.clientHeight * 0.85;
+            
+            cards.forEach(card => {
+                const cardTop = card.getBoundingClientRect().top - scrollContainer.getBoundingClientRect().top;
+                if (cardTop < triggerBottom) {
+                    card.classList.add('visible');
+                } else {
+                    card.classList.remove('visible');
+                }
+            });
+        }
+
+        // Run scroll observer
+        scrollContainer.addEventListener('scroll', checkCardVisibility);
+        // Run once initially to load first view elements
+        checkCardVisibility();
+
+        // Scratch to Reveal Mechanics
+        const canvas = document.getElementById('scratchCanvas');
+        const ctx = canvas.getContext('2d');
+        let isDrawing = false;
+
+        // Cover canvas with beautiful royal gold texture
+        ctx.fillStyle = '#DFB15B'; 
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        
+        // Add text instructions over top of scratch zone
+        ctx.fillStyle = '#6E020C';
+        ctx.font = 'bold 14px Marcellus, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('✨ SCRATCH WITH FINGER OR MOUSE ✨', canvas.width / 2, canvas.height / 2 + 5);
+
+        // Canvas Handlers
+        canvas.addEventListener('mousedown', startScratching);
+        canvas.addEventListener('mousemove', drawScratch);
+        canvas.addEventListener('mouseup', stopScratching);
+        
+        canvas.addEventListener('touchstart', startScratching);
+        canvas.addEventListener('touchmove', drawScratch);
+        canvas.addEventListener('touchend', stopScratching);
+
+        function startScratching(e) { isDrawing = true; drawScratch(e); }
+        function stopScratching() { isDrawing = false; }
+
+        function drawScratch(e) {
+            if (!isDrawing) return;
+            e.preventDefault();
+            
+            const rect = canvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            
+            const x = clientX - rect.left;
+            const y = clientY - rect.top;
+
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.beginPath();
+            ctx.arc(x, y, 22, 0, Math.PI * 2);
+            ctx.fill();
+        }
+    </script>
+</body>
+</html>
